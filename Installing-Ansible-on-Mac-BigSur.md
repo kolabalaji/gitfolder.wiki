@@ -3,7 +3,7 @@ The default interactive shell is now zsh.
 To update your account to use zsh, please run `chsh -s /bin/zsh`.
 For more details, please visit https://support.apple.com/kb/HT208050.
 
-# **Required PIP below installing Ansible:**
+# **Required PIP before installing Ansible:**
 
 (base) SriGanesh:~ ganeshbalaji$ **curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py**
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -69,11 +69,13 @@ Successfully installed bcrypt-3.2.0 paramiko-2.7.2 pynacl-1.4.0
 **# Verifying Ansible installation:**
 
 (base) SriGanesh:~ ganeshbalaji$ ansible --version
-WARNING: Executing a script that is loading libcrypto in an unsafe way. This will fail in a future version of macOS. Set the LIBRESSL_REDIRECT_STUB_ABORT=1 in the environment to force this into an error.
-ansible 2.7.0
-  config file = None
-  configured module search path = [u'/Users/ganeshbalaji/.ansible/plugins/modules', u'/usr/share/ansible/plugins/modules']
-  ansible python module location = /Library/Python/2.7/site-packages/ansible
-  executable location = /usr/local/bin/ansible
-  python version = 2.7.16 (default, Nov 23 2020, 08:01:20) [GCC Apple LLVM 12.0.0 (clang-1200.0.30.4) [+internal-os, ptrauth-isa=sign+stri
-(base) SriGanesh:~ ganeshbalaji$ 
+
+`WARNING: Executing a script that is loading libcrypto in an unsafe way. This will fail in a future version of macOS. Set the LIBRESSL_REDIRECT_STUB_ABORT=1 in the environment to force this into an error.`
+
+`ansible 2.7.0`
+  `config file = None`
+  `configured module search path = [u'/Users/ganeshbalaji/.ansible/plugins/modules', u'/usr/share/ansible/plugins/modules']`
+  `ansible python module location = /Library/Python/2.7/site-packages/ansible`
+  `executable location = /usr/local/bin/ansible`
+  `python version = 2.7.16 (default, Nov 23 2020, 08:01:20) [GCC Apple LLVM 12.0.0 (clang-1200.0.30.4) [+internal-os, ptrauth-isa=sign+stri`
+
