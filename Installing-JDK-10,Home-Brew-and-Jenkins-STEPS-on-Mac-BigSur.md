@@ -1,11 +1,8 @@
-Installing java on macos Big Sur
+Installing Java on macos Big Sur
 
 https://docs.oracle.com/javase/10/install/installation-jdk-and-jre-macos.htm#JSJIG-GUID-2FE451B0-9572-4E38-A1A5-568B77B146DE
 Jenkins
 admin
-
-5dd11d52e5f74758b7f89dc9b1a6d31a
-
 
 Sample commands:
 Install the latest LTS version: brew install jenkins-lts
@@ -19,7 +16,6 @@ Installing Homebrew and Jenkins on Mac BigSur
 
 
 Last login: Tue Feb  2 20:17:58 on ttys000
-
 The default interactive shell is now zsh.
 To update your account to use zsh, please run `chsh -s /bin/zsh`.
 For more details, please visit https://support.apple.com/kb/HT208050.
