@@ -1,0 +1,4 @@
+## Docker, Inc. is a San Francisco based technology company founded by French born American developer and entrepreneur Solomon Hykes. Solomon is no longer at the company.
+
+## Docker : Docker is software that runs on Linux and Windows. It creates, manages, and can even orchestrate containers. The Software is currently buiilt from various tools from the Moby open-source project.
+
