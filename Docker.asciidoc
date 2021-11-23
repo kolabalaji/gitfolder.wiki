@@ -2,9 +2,13 @@
 
 ## Docker : Docker is software that runs on Linux and Windows. It creates, manages, and can even orchestrate containers. The Software is currently buiilt from various tools from the Moby open-source project.
 
-## Docker commands: docker image ls  ## To List available images
+## Docker commands: 
+ 
+### To List available images
 
-### balaji:~ mac$ docker image ls
+### docker image ls  
+----
+balaji:~ mac$ docker image ls
 
 REPOSITORY                  TAG       IMAGE ID       CREATED        SIZE
 test                        latest    35fbfc8b2c7a   43 hours ago   80MB
@@ -15,3 +19,45 @@ ubuntu                      latest    ba6acccedd29   5 weeks ago    72.8MB
 oraclelinux                 8.4       521767a68c46   5 weeks ago    246MB
 alpine/git                  latest    612b988140be   6 weeks ago    27.4MB
 docker/getting-started      latest    083d7564d904   5 months ago   28MB
+----
+
+
+
+## To Get latest ubuntu latest image
+
+----
+balaji:~ mac$ docker image pull ubuntu:latest
+latest: Pulling from library/ubuntu
+Digest: sha256:626ffe58f6e7566e00254b638eb7e0f3b11d4da9675088f4781a50ae288f3322
+Status: Image is up to date for ubuntu:latest
+docker.io/library/ubuntu:latest
+----
+
+## To Run bash in ubuntu image
+----
+ balaji:~ mac$ docker container run -it ubuntu:latest /bin/bash 
+root@113c65607785:/# ls -l
+total 48
+lrwxrwxrwx   1 root root    7 Oct  6 16:47 bin -> usr/bin
+drwxr-xr-x   2 root root 4096 Apr 15  2020 boot
+drwxr-xr-x   5 root root  360 Nov 23 12:08 dev
+drwxr-xr-x   1 root root 4096 Nov 23 12:08 etc
+drwxr-xr-x   2 root root 4096 Apr 15  2020 home
+lrwxrwxrwx   1 root root    7 Oct  6 16:47 lib -> usr/lib
+lrwxrwxrwx   1 root root    9 Oct  6 16:47 lib32 -> usr/lib32
+lrwxrwxrwx   1 root root    9 Oct  6 16:47 lib64 -> usr/lib64
+lrwxrwxrwx   1 root root   10 Oct  6 16:47 libx32 -> usr/libx32
+drwxr-xr-x   2 root root 4096 Oct  6 16:47 media
+drwxr-xr-x   2 root root 4096 Oct  6 16:47 mnt
+drwxr-xr-x   2 root root 4096 Oct  6 16:47 opt
+dr-xr-xr-x 173 root root    0 Nov 23 12:08 proc
+drwx------   2 root root 4096 Oct  6 16:58 root
+drwxr-xr-x   5 root root 4096 Oct  6 16:58 run
+lrwxrwxrwx   1 root root    8 Oct  6 16:47 sbin -> usr/sbin
+drwxr-xr-x   2 root root 4096 Oct  6 16:47 srv
+dr-xr-xr-x  13 root root    0 Nov 23 12:08 sys
+drwxrwxrwt   2 root root 4096 Oct  6 16:58 tmp
+drwxr-xr-x  13 root root 4096 Oct  6 16:47 usr
+drwxr-xr-x  11 root root 4096 Oct  6 16:58 var
+
+-----
