@@ -1,16 +1,15 @@
-Last login: Tue Feb  2 20:28:18 on ttys000
-The default interactive shell is now zsh.
-To update your account to use zsh, please run `chsh -s /bin/zsh`.
-For more details, please visit https://support.apple.com/kb/HT208050.
 
-# **Required PIP before installing Ansible:**
+## Required PIP before installing Ansible:
 
-(base) SriGanesh:~ ganeshbalaji$ **curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py**
+----
+(base) SriGanesh:~ ganeshbalaji$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py**
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100 1884k  100 1884k    0     0  31482      0  0:01:01  0:01:01 --:--:-- 33604
+----
 
-(base) SriGanesh:~ ganeshbalaji$ **python get-pip.py --user**
+----
+(base) SriGanesh:~ ganeshbalaji$ python get-pip.py --user
 Collecting pip
   Downloading pip-21.0.1-py3-none-any.whl (1.5 MB)
      |████████████████████████████████| 1.5 MB 35 kB/s 
@@ -18,10 +17,13 @@ Installing collected packages: pip
   WARNING: The scripts pip, pip3 and pip3.7 are installed in '/Users/ganeshbalaji/.local/bin' which is not on PATH.
   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
 Successfully installed pip-21.0.1
+----
 
-**# Installing Ansible**
 
-(base) SriGanesh:~ ganeshbalaji$ **python -m pip install --user ansible**
+## Installing Ansible
+
+----
+(base) SriGanesh:~ ganeshbalaji$ python -m pip install --user ansible
 Collecting ansible
   Downloading ansible-2.10.6.tar.gz (29.6 MB)
      |████████████████████████████████| 29.6 MB 3.4 MB/s 
@@ -48,9 +50,13 @@ Successfully built ansible ansible-base
 Installing collected packages: ansible-base, ansible
 Successfully installed ansible-2.10.6 ansible-base-2.10.5
 
-**# As per my requirement I am installing Paramiko**
+----
 
-(base) SriGanesh:~ ganeshbalaji$ **python -m pip install --user paramiko**
+
+## As per my requirement I am installing Paramiko**
+
+----
+(base) SriGanesh:~ ganeshbalaji$python -m pip install --user paramiko
 Collecting paramiko
   Downloading paramiko-2.7.2-py2.py3-none-any.whl (206 kB)
      |████████████████████████████████| 206 kB 85 kB/s 
@@ -66,8 +72,10 @@ Requirement already satisfied: pycparser in /opt/anaconda3/lib/python3.7/site-pa
 Installing collected packages: pynacl, bcrypt, paramiko
 Successfully installed bcrypt-3.2.0 paramiko-2.7.2 pynacl-1.4.0
 
-**# Verifying Ansible installation:**
+----
+## Verifying Ansible installation:**
 
+----
 (base) SriGanesh:~ ganeshbalaji$ ansible --version
 
 `WARNING: Executing a script that is loading libcrypto in an unsafe way. This will fail in a future version of macOS. Set the LIBRESSL_REDIRECT_STUB_ABORT=1 in the environment to force this into an error.`
@@ -79,3 +87,4 @@ Successfully installed bcrypt-3.2.0 paramiko-2.7.2 pynacl-1.4.0
   `executable location = /usr/local/bin/ansible`
   `python version = 2.7.16 (default, Nov 23 2020, 08:01:20) [GCC Apple LLVM 12.0.0 (clang-1200.0.30.4) [+internal-os, ptrauth-isa=sign+stri`
 
+----
