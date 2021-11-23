@@ -2,3 +2,16 @@
 
 ## Docker : Docker is software that runs on Linux and Windows. It creates, manages, and can even orchestrate containers. The Software is currently buiilt from various tools from the Moby open-source project.
 
+## Docker commands: docker image ls  ## To List available images
+
+### balaji:~ mac$ docker image ls
+
+REPOSITORY                  TAG       IMAGE ID       CREATED        SIZE
+test                        latest    35fbfc8b2c7a   43 hours ago   80MB
+nginx                       latest    ea335eea17ab   6 days ago     141MB
+1052256/docker101tutorial   latest    c62450c2b9f4   4 weeks ago    28.3MB
+docker101tutorial           latest    c62450c2b9f4   4 weeks ago    28.3MB
+ubuntu                      latest    ba6acccedd29   5 weeks ago    72.8MB
+oraclelinux                 8.4       521767a68c46   5 weeks ago    246MB
+alpine/git                  latest    612b988140be   6 weeks ago    27.4MB
+docker/getting-started      latest    083d7564d904   5 months ago   28MB
