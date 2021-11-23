@@ -214,3 +214,45 @@ balaji:psweb mac$ docker container run -d --name web2 --publish 8080:8080 test1:
 ### Image ### 
 
 https://github.com/[kolabalaji/gitfolder/blob/master/images/docker_sample.png]
+
+## Searching Docker Hub from the CLI
+
+The Docker search command lets you search Docker Hub from the CLI
+
+----
+balaji:images mac$ docker search alpine
+NAME                                   DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+alpine                                 A minimal Docker image based on Alpine Linux…   8120      [OK]       
+mhart/alpine-node                      Minimal Node.js built on Alpine Linux           485                  
+anapsix/alpine-java                    Oracle Java 8 (and 7) with GLIBC 2.28 over A…   475                  [OK]
+frolvlad/alpine-glibc                  Alpine Docker image with glibc (~12MB)          273                  [OK]
+alpine/git                             A  simple git container running in alpine li…   193                  [OK]
+yobasystems/alpine-mariadb             MariaDB running on Alpine Linux [docker] [am…   101                  [OK]
+alpine/socat                           Run socat command in alpine container           77                   [OK]
+kiasaki/alpine-postgres                PostgreSQL docker image based on Alpine Linux   44                   [OK]
+davidcaste/alpine-tomcat               Apache Tomcat 7/8 using Oracle Java 7/8 with…   44                   [OK]
+jfloff/alpine-python                   A small, more complete, Python Docker image …   41                   [OK]
+zenika/alpine-chrome                   Chrome running in headless mode in a tiny Al…   35                   [OK]
+byrnedo/alpine-curl                    Alpine linux with curl installed and set as …   35                   [OK]
+hermsi/alpine-sshd                     Dockerize your OpenSSH-server with rsync and…   35                   [OK]
+etopian/alpine-php-wordpress           Alpine WordPress Nginx PHP-FPM WP-CLI           25                   [OK]
+hermsi/alpine-fpm-php                  FPM-PHP 7.0 to 8.0, shipped along with tons …   25                   [OK]
+bashell/alpine-bash                    Alpine Linux with /bin/bash as a default she…   19                   [OK]
+roribio16/alpine-sqs                   Dockerized ElasticMQ server + web UI over Al…   17                   [OK]
+davidcaste/alpine-java-unlimited-jce   Oracle Java 8 (and 7) with GLIBC 2.21 over A…   13                   [OK]
+spotify/alpine                         Alpine image with `bash` and `curl`.            12                   [OK]
+cfmanteiga/alpine-bash-curl-jq         Docker Alpine image with Bash, curl and jq p…   6                    [OK]
+dwdraju/alpine-curl-jq                 Alpine Docker Image with curl, jq, bash         2                    [OK]
+ellerbrock/alpine-bash-curl-ssl        Alpine Linux with Bash Shell curl and SSL ru…   2                    [OK]
+bushrangers/alpine-caddy               Alpine Linux Docker Container running Caddys…   1                    [OK]
+ellerbrock/alpine-mysql-client         MySQL Client based on Alpine Linux              1                    [OK]
+apteno/alpine-jq                       Weekly build of alpine image with curl, wget…   1         
+----
+
+## You can use --filter "is-official=true" so that only offcial repos are displayed.
+
+----
+balaji:images mac$ docker search alpine --filter "is-official=true"
+NAME      DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+alpine    A minimal Docker image based on Alpine Linux…   8120      [OK]   
+----
