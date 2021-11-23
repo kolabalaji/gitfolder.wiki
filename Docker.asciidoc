@@ -93,9 +93,14 @@ dr-xr-xr-x  13 root root    0 Nov 23 12:08 sys
 drwxrwxrwt   2 root root 4096 Oct  6 16:58 tmp
 drwxr-xr-x  13 root root 4096 Oct  6 16:47 usr
 drwxr-xr-x  11 root root 4096 Oct  6 16:58 var
------
+---------
+
+----
 
 ## Run a ps command from inside of the container to list all running processes.
+
+
+
 ----
 balaji:~ mac$ docker container run -it ubuntu:latest /bin/bash 
 root@feb0f929c02c:/# ps -elf
@@ -105,3 +110,104 @@ F S UID        PID  PPID  C PRI  NI ADDR SZ WCHAN  STIME TTY          TIME CMD
 -----
 
 ## Stop the container and kill it using the docker container stop and docker container rm commands.
+
+----
+## Running the docker application 
+
+## Get the available github application 
+
+----
+balaji:~ mac$ git clone https://github.com/nigelpoulton/psweb.git
+Cloning into 'psweb'...
+remote: Enumerating objects: 63, done.
+remote: Counting objects: 100% (34/34), done.
+remote: Compressing objects: 100% (29/29), done.
+remote: Total 63 (delta 13), reused 4 (delta 2), pack-reused 29
+Receiving objects: 100% (63/63), 13.24 KiB | 1.47 MiB/s, done.
+Resolving deltas: 100% (21/21), done.
+----
+
+## List the contents from downloaded application
+
+----
+balaji:~ mac$ cd psweb/
+balaji:psweb mac$ ls -l
+total 40
+-rw-r--r--  1 mac  staff  336 Nov 23 17:51 Dockerfile
+-rw-r--r--  1 mac  staff  455 Nov 23 17:51 README.md
+-rw-r--r--  1 mac  staff  341 Nov 23 17:51 app.js
+-rw-r--r--  1 mac  staff  216 Nov 23 17:51 circle.yml
+-rw-r--r--  1 mac  staff  403 Nov 23 17:51 package.json
+drwxr-xr-x  4 mac  staff  128 Nov 23 17:51 test
+drwxr-xr-x  3 mac  staff   96 Nov 23 17:51 views
+----
+
+## List the contents of Dockerfile
+
+----
+balaji:psweb mac$ cat Dockerfile 
+# Test web-app to use with Pluralsight courses and Docker Deep Dive book
+# Linux x64
+FROM alpine
+
+LABEL maintainer="nigelpoulton@hotmail.com"
+
+# Install Node and NPM
+RUN apk add --update nodejs npm curl
+
+# Copy app to /src
+COPY . /src
+
+WORKDIR /src
+
+# Install dependencies
+RUN  npm install
+
+EXPOSE 8080
+
+ENTRYPOINT ["node", "./app.js"]
+
+----
+
+
+## use the docker image build command to create a new image using the instruction in the Docker file. This example creates a new Docker image called test1:latest.
+
+----
+balaji:psweb mac$ docker image build -t test1:latest .  ## here dot is important to build the docker images
+[+] Building 24.4s (11/11) FINISHED                                                                                                                                           
+ => [internal] load build definition from Dockerfile                                                                                                                     0.0s
+ => => transferring dockerfile: 380B                                                                                                                                     0.0s
+ => [internal] load .dockerignore                                                                                                                                        0.0s
+ => => transferring context: 2B                                                                                                                                          0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                                                                         3.9s
+ => [auth] library/alpine:pull token for registry-1.docker.io                                                                                                            0.0s
+ => [internal] load build context                                                                                                                                        0.1s
+ => => transferring context: 47.50kB                                                                                                                                     0.0s
+ => [1/5] FROM docker.io/library/alpine@sha256:635f0aa53d99017b38d1a0aa5b2082f7812b03e3cdb299103fe77b5c8a07f1d2                                                          0.0s
+ => CACHED [2/5] RUN apk add --update nodejs npm curl                                                                                                                    0.0s
+ => [3/5] COPY . /src                                                                                                                                                    0.0s
+ => [4/5] WORKDIR /src                                                                                                                                                   0.0s
+ => [5/5] RUN  npm install                                                                                                                                              19.3s
+ => exporting to image                                                                                                                                                   0.9s 
+ => => exporting layers                                                                                                                                                  0.8s 
+ => => writing image sha256:7c7977cea4bd143d6160e3a079012aa21f097c46ea5236834abdf30024f77423                                                                             0.0s 
+ => => naming to docker.io/library/test1:latest    
+----
+
+To see the created docker image 
+
+----
+balaji:psweb mac$ docker image ls                                                                                                                                             
+REPOSITORY                  TAG       IMAGE ID       CREATED              SIZE                                                                                                
+test1                       latest    7c7977cea4bd   About a minute ago   80MB
+----
+
+## Running a container from the image and test the app
+
+----
+balaji:psweb mac$ docker container run -d --name web2 --publish 8080:8080 test1:latest
+23968e0c4787800c03db186cc6c3b268e77d1f79fe4cdb1c79ad7398d46518ec
+----
+
+## Open a web browser and navigate to the DNS name or IP address of the Docker host that you are running the container form, and point it to port 8080. you will see the following web page:
+
