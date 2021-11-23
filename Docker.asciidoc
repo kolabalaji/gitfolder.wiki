@@ -4,6 +4,40 @@
 
 ## Docker commands: 
  
+### To get the docker version
+----
+balaji:~ mac$ docker version
+Client:
+ Cloud integration: 1.0.17
+ Version:           20.10.8
+ API version:       1.41
+ Go version:        go1.16.6
+ Git commit:        3967b7d
+ Built:             Fri Jul 30 19:55:20 2021
+ OS/Arch:           darwin/amd64
+ Context:           default
+ Experimental:      true
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          20.10.8
+  API version:      1.41 (minimum version 1.12)
+  Go version:       go1.16.6
+  Git commit:       75249d8
+  Built:            Fri Jul 30 19:52:31 2021
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.4.9
+  GitCommit:        e25210fe30a0a703442421b0f60afac609f950a3
+ runc:
+  Version:          1.0.1
+  GitCommit:        v1.0.1-0-g4144b63
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+----
+
 ### To List available images
 
 ### docker image ls  
@@ -23,7 +57,7 @@ docker/getting-started      latest    083d7564d904   5 months ago   28MB
 
 
 
-## To Get latest ubuntu latest image
+## To Get latest ubuntu image
 
 ----
 balaji:~ mac$ docker image pull ubuntu:latest
@@ -59,5 +93,15 @@ dr-xr-xr-x  13 root root    0 Nov 23 12:08 sys
 drwxrwxrwt   2 root root 4096 Oct  6 16:58 tmp
 drwxr-xr-x  13 root root 4096 Oct  6 16:47 usr
 drwxr-xr-x  11 root root 4096 Oct  6 16:58 var
-
 -----
+
+## Run a ps command from inside of the container to list all running processes.
+----
+balaji:~ mac$ docker container run -it ubuntu:latest /bin/bash 
+root@feb0f929c02c:/# ps -elf
+F S UID        PID  PPID  C PRI  NI ADDR SZ WCHAN  STIME TTY          TIME CMD
+4 S root         1     0  1  80   0 -  1029 -      12:14 pts/0    00:00:00 /bin/bash
+4 R root        11     1  0  80   0 -  1476 -      12:14 pts/0    00:00:00 ps -elf
+-----
+
+## Stop the container and kill it using the docker container stop and docker container rm commands.
