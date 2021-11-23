@@ -211,3 +211,6 @@ balaji:psweb mac$ docker container run -d --name web2 --publish 8080:8080 test1:
 
 ## Open a web browser and navigate to the DNS name or IP address of the Docker host that you are running the container form, and point it to port 8080. you will see the following web page:
 
+### Image ### 
+
+https://github.com/[kolabalaji/gitfolder/blob/master/images/docker_sample.png]
